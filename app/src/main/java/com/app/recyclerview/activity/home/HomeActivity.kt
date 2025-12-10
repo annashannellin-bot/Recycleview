@@ -67,6 +67,7 @@ class HomeActivity : AppCompatActivity(), BaseQuickAdapter.OnItemClickListener<H
     ) {
         val item = adapter.getItem(position)
         if (!item.isSection) {
+
             startActivity(Intent(this@HomeActivity, item.activity))
         }
     }
