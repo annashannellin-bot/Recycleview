@@ -1,0 +1,43 @@
+package com.app.recyclerview.activity.dragswipe.adapter;
+
+
+import android.content.Context;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+
+import com.app.recyclerview.R;
+import com.app.library.adapter4.BaseQuickAdapter;
+import com.app.library.adapter4.dragswipe.listener.DragAndSwipeDataCallback;
+import com.app.library.adapter4.viewholder.QuickViewHolder;
+
+public class DragAndSwipeAdapter extends BaseQuickAdapter<String, QuickViewHolder> implements DragAndSwipeDataCallback {
+
+    @NonNull
+    @Override
+    protected QuickViewHolder onCreateViewHolder(@NonNull Context context, @NonNull ViewGroup parent, int viewType) {
+        return new QuickViewHolder(R.layout.item_draggable_view, parent);
+    }
+
+    @Override
+    protected void onBindViewHolder(@NonNull QuickViewHolder holder, int position, String item) {
+        switch (holder.getLayoutPosition() % 3) {
+            case 0 -> holder.setImageResource(R.id.iv_head, R.mipmap.head_img0);
+            case 1 -> holder.setImageResource(R.id.iv_head, R.mipmap.head_img1);
+            case 2 -> holder.setImageResource(R.id.iv_head, R.mipmap.head_img2);
+            default -> {
+            }
+        }
+        holder.setText(R.id.tv, item);
+    }
+
+    @Override
+    public void dataMove(int fromPosition, int toPosition) {
+        move(fromPosition, toPosition);
+    }
+
+    @Override
+    public void dataRemoveAt(int position) {
+        removeAt(position);
+    }
+}
